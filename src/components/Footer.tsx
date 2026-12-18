@@ -70,12 +70,12 @@ export default function Footer() {
                 <Mail className="absolute right-0 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-emerald-500 transition-colors" />
               </div>
 
-              <div className="flex items-center gap-4 w-full">
-                <button className="flex-1 bg-white text-black font-semibold py-3 rounded-full hover:bg-emerald-50 hover:scale-105 transition-all duration-300">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full">
+                <button className="flex-1 bg-white text-black font-semibold py-3 rounded-full hover:bg-emerald-50 hover:scale-105 transition-all duration-300 cursor-pointer">
                   Send Email
                 </button>
                 <Link href="/register" className="flex-1">
-                  <button className="w-full bg-gradient-to-r from-emerald-600 to-emerald-400 text-black font-bold py-3 rounded-full hover:scale-105 hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all duration-300">
+                  <button className="w-full bg-gradient-to-r from-emerald-600 to-emerald-400 text-black font-bold py-3 rounded-full hover:scale-105 hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all duration-300 cursor-pointer">
                     Register Now
                   </button>
                 </Link>

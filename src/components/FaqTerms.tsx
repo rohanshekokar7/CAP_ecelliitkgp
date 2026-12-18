@@ -97,7 +97,7 @@ export default function FaqTerms() {
           style={{ clipPath: "polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px)" }}
         >
           <div
-            className="relative bg-gradient-to-br from-slate-900 via-black to-slate-900 p-8 sm:p-10"
+            className="relative bg-gradient-to-br from-slate-900 via-black to-slate-900 p-5 sm:p-8 md:p-10"
             style={{ clipPath: "polygon(38px 0, 100% 0, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0 100%, 0 38px)" }}
           >
             {/* Metal Texture & Details */}

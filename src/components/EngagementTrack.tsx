@@ -126,38 +126,40 @@ export default function EngagementTrack() {
         <div className="flex-1 flex flex-col items-start justify-center text-left z-20 w-full lg:max-w-2xl lg:mr-8">
           
           <div className="mb-6">
-            <span className="font-mono text-sm md:text-base text-emerald-400 uppercase tracking-[0.35em] font-black block mb-3 drop-shadow-[0_0_10px_rgba(16,185,129,0.5)]">
+            <span className="font-mono text-xs sm:text-sm md:text-base text-emerald-400 uppercase tracking-[0.2em] sm:tracking-[0.35em] font-black block mb-3 drop-shadow-[0_0_10px_rgba(16,185,129,0.5)]">
               SECTOR 7 TRANSMISSION
             </span>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white uppercase tracking-[0.18em] font-serif drop-shadow-[0_0_25px_rgba(168,85,247,0.9)] leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-6xl lg:text-7xl font-black text-white uppercase tracking-[0.1em] sm:tracking-[0.18em] font-serif drop-shadow-[0_0_25px_rgba(168,85,247,0.9)] leading-tight">
               INFINITY POWER RECTIFIER
             </h2>
           </div>
 
-          <div className="space-y-6">
-            <h3 className="text-2xl md:text-3xl font-black text-slate-100 tracking-wider font-mono uppercase border-l-4 border-emerald-500 pl-4 py-1">
+          <div className="space-y-4 sm:space-y-6">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-100 tracking-wider font-mono uppercase border-l-4 border-emerald-500 pl-4 py-1">
               HOW DO AMBASSADORS ENGAGE?
             </h3>
-            <p className="text-slate-200 text-base md:text-lg leading-relaxed font-sans font-medium">
+            <p className="text-slate-200 text-sm sm:text-base md:text-lg leading-relaxed font-sans font-medium">
               Tap on any of the 6 Infinity Stones orbiting the Gauntlet to unlock its strategic command and reveal how Campus Ambassadors ideate, publicise, communicate, and lead across all sectors.
             </p>
 
-            <div className="flex items-center gap-3 p-5 rounded-xl bg-purple-950/40 border-2 border-purple-500/40 text-purple-200 text-sm md:text-base font-mono font-bold mt-8 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
-              <Sparkles className="w-6 h-6 text-purple-400 shrink-0 animate-pulse" />
+            <div className="flex items-center gap-3 p-4 sm:p-5 rounded-xl bg-purple-950/40 border-2 border-purple-500/40 text-purple-200 text-xs sm:text-sm md:text-base font-mono font-bold mt-6 sm:mt-8 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-purple-400 shrink-0 animate-pulse" />
               <span>
-                {selectedStone ? `POWER UNLEASHED: ${selectedStone.name}` : "SELECT AN INFINITY STONE ON THE RIGHT TO UNLEASH COMMAND"}
+                {selectedStone ? `POWER UNLEASHED: ${selectedStone.name}` : "TAP AN INFINITY STONE TO UNLEASH COMMAND"}
               </span>
             </div>
           </div>
 
         </div>
 
-        {/* RIGHT COLUMN: Gauntlet Magic Circle & Infinity Stones (Swapped to Right) */}
-        <div className="flex-1 flex items-center justify-center relative w-full lg:pr-8 xl:pr-16 shrink-0">
+        {/* RIGHT COLUMN: Gauntlet Magic Circle & Infinity Stones */}
+        <div className="flex-1 flex flex-col items-center justify-center relative w-full lg:pr-8 xl:pr-16 shrink-0">
           
+          {/* Responsive bounding box so scaled 900x900 orbit fits mobile cleanly */}
+          <div className="w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] md:w-[680px] md:h-[680px] lg:w-[720px] lg:h-[720px] xl:w-[810px] xl:h-[810px] flex items-center justify-center relative">
           {/* Outer Orbit Container: Rotates Clockwise in Idle State, Freezes Static on Click */}
           <motion.div 
-            className="relative w-[380px] h-[380px] sm:w-[550px] sm:h-[550px] md:w-[900px] md:h-[900px] flex items-center justify-center lg:scale-[0.80] xl:scale-90 transform-gpu"
+            className="relative w-[900px] h-[900px] shrink-0 flex items-center justify-center scale-[0.35] sm:scale-[0.53] md:scale-[0.75] lg:scale-[0.80] xl:scale-90 transform-gpu"
             animate={selectedStone === null ? { rotate: 360 } : { rotate: 0 }}
             transition={selectedStone === null ? { repeat: Infinity, duration: 40, ease: "linear" } : { duration: 0.5 }}
           >
@@ -306,6 +308,28 @@ export default function EngagementTrack() {
             })}
 
           </motion.div>
+          </div>
+
+          {/* Mobile Selected Stone Detail Card (readable size on small screens) */}
+          {selectedStone && (
+            <div className="md:hidden mt-6 w-full max-w-md rounded-2xl bg-black/90 border border-purple-500/60 p-5 text-center shadow-[0_0_30px_rgba(168,85,247,0.3)]">
+              <h4 className="text-base font-black font-serif text-white tracking-wider uppercase mb-1.5">
+                {selectedStone.title}
+              </h4>
+              <p className={`font-mono text-[11px] font-bold tracking-wider uppercase mb-2 ${selectedStone.textClass}`}>
+                {selectedStone.subtitle}
+              </p>
+              <p className="font-sans text-xs text-slate-200 leading-relaxed mb-4">
+                {selectedStone.description}
+              </p>
+              <button
+                onClick={() => setSelectedStone(null)}
+                className="px-4 py-2 rounded-full bg-slate-900 border border-slate-600 text-slate-200 font-mono text-xs uppercase inline-flex items-center gap-2 cursor-pointer font-bold"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> RE-FORGE GAUNTLET
+              </button>
+            </div>
+          )}
 
         </div>
 

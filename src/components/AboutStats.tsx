@@ -151,15 +151,15 @@ export default function AboutStats() {
         <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col justify-center h-full">
           
           {/* Top Step Progress Bar / Tabs */}
-          <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-4 md:mb-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800 pb-3 sm:pb-4 mb-3 md:mb-6 pt-12 sm:pt-0">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs md:text-sm text-emerald-400 font-bold uppercase tracking-[0.3em] flex items-center gap-2">
-                <Sparkles className="w-4 h-4 animate-pulse" /> E-CELL VIDEO CHRONICLES
+              <span className="font-mono text-[11px] sm:text-xs md:text-sm text-emerald-400 font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] flex items-center gap-2">
+                <Sparkles className="w-4 h-4 animate-pulse shrink-0" /> E-CELL VIDEO CHRONICLES
               </span>
             </div>
 
             {/* Interactive Step Switcher Tabs */}
-            <div className="flex items-center gap-2 md:gap-4 font-mono text-xs md:text-sm">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 md:gap-4 font-mono text-[10px] sm:text-xs md:text-sm">
               {storyPhases.map((phase) => (
                 <button
                   key={phase.id}
@@ -172,7 +172,7 @@ export default function AboutStats() {
                       window.scrollTo({ top: targetY, behavior: "smooth" });
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border transition-all cursor-pointer ${
                     activePhaseIndex === phase.id
                       ? "bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold shadow-[0_0_15px_rgba(16,185,129,0.4)]"
                       : "bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white"
@@ -185,31 +185,31 @@ export default function AboutStats() {
           </div>
 
           {/* Main 2-Column Split: Left Smooth 45-Frame HTML5 Canvas Video Scrubber (60-70%), Right Text (30-40%) */}
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-4 flex-1 my-auto">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-4 flex-1 my-auto">
             
-            {/* LEFT SIDE: Smooth HTML5 Canvas 45-Frame Video Scrubber (Shifted Leftmost, Static Hover, Overlapping Crumbles) */}
-            <div className="w-full lg:w-[75%] flex items-center justify-start relative z-30 lg:-ml-16 lg:-mr-32">
-              <div className="relative w-full flex items-center justify-start">
+            {/* LEFT SIDE: Smooth HTML5 Canvas 45-Frame Video Scrubber */}
+            <div className="w-full lg:w-[75%] flex items-center justify-center lg:justify-start relative z-30 lg:-ml-16 lg:-mr-32">
+              <div className="relative w-full flex items-center justify-center lg:justify-start">
                 
                 {/* Canvas element rendering smooth 45-frame 60 FPS video scrubbing */}
                 <canvas 
                   ref={canvasRef}
                   width={1200}
                   height={850}
-                  className="w-full h-auto max-h-[540px] md:max-h-[580px] object-contain relative z-20 drop-shadow-[0_25px_40px_rgba(0,0,0,0.95)]"
+                  className="w-full h-auto max-h-[30vh] sm:max-h-[40vh] lg:max-h-[580px] object-contain relative z-20 drop-shadow-[0_25px_40px_rgba(0,0,0,0.95)]"
                 />
 
                 {/* Overlapping Crumbles Effect over lower 20-25% */}
                 <img 
                   src="/crumblles.png" 
                   alt="Crumbles Overlay" 
-                  className="absolute -bottom-6 -left-[12%] w-[125%] h-[38%] z-30 pointer-events-none object-cover opacity-95 mix-blend-screen drop-shadow-[0_15px_25px_rgba(0,0,0,0.95)]"
+                  className="absolute -bottom-4 sm:-bottom-6 -left-[12%] w-[125%] h-[38%] z-30 pointer-events-none object-cover opacity-95 mix-blend-screen drop-shadow-[0_15px_25px_rgba(0,0,0,0.95)]"
                 />
               </div>
             </div>
 
-            {/* RIGHT SIDE: Dynamic Text Panel (Balanced Font Size & Proper Layout Fit) */}
-            <div className="w-full lg:w-[45%] flex flex-col justify-center space-y-5 relative z-10 lg:pl-8 xl:pl-12 lg:pr-16 xl:pr-24">
+            {/* RIGHT SIDE: Dynamic Text Panel */}
+            <div className="w-full lg:w-[45%] flex flex-col justify-center space-y-3 sm:space-y-5 relative z-10 lg:pl-8 xl:pl-12 lg:pr-16 xl:pr-24">
               
               <AnimatePresence mode="wait">
                 <motion.div
@@ -218,23 +218,23 @@ export default function AboutStats() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -40 }}
                   transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="space-y-5"
+                  className="space-y-3 sm:space-y-5"
                 >
-                  {/* Header (No vertical green line) */}
+                  {/* Header */}
                   <div>
-                    <span className="font-mono text-xs md:text-sm text-emerald-400 uppercase tracking-[0.35em] font-black block mb-2 drop-shadow-[0_0_8px_rgba(16,185,129,0.4)]">
+                    <span className="font-mono text-[10px] sm:text-xs md:text-sm text-emerald-400 uppercase tracking-[0.2em] sm:tracking-[0.35em] font-black block mb-1.5 sm:mb-2 drop-shadow-[0_0_8px_rgba(16,185,129,0.4)]">
                       {currentPhase.tag}
                     </span>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-wider uppercase font-serif drop-shadow-[0_0_20px_rgba(16,185,129,0.6)] leading-tight">
+                    <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-wider uppercase font-serif drop-shadow-[0_0_20px_rgba(16,185,129,0.6)] leading-tight">
                       {currentPhase.title}
                     </h2>
-                    <p className="font-mono text-xs md:text-sm text-slate-300 font-bold uppercase tracking-wider mt-2">
+                    <p className="font-mono text-[11px] sm:text-xs md:text-sm text-slate-300 font-bold uppercase tracking-wider mt-1.5 sm:mt-2">
                       {currentPhase.subtitle}
                     </p>
                   </div>
 
                   {/* Paragraph Description */}
-                  <p className="text-slate-200 font-sans text-sm md:text-base lg:text-lg leading-relaxed font-medium">
+                  <p className="text-slate-200 font-sans text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed font-medium">
                     {currentPhase.description}
                   </p>
 

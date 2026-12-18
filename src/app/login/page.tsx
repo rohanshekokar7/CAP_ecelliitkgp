@@ -43,7 +43,7 @@ export default function Login() {
   return (
     <main className="min-h-screen pt-20 pb-16 px-4 sm:px-6 relative overflow-hidden flex items-center justify-center bg-stone-950">
       {/* Background Image - kept sharp and visible */}
-      <div className="absolute inset-0 bg-[url('/register-now.jpg')] bg-cover bg-center bg-no-repeat bg-fixed"></div>
+      <div className="absolute inset-0 bg-[url('/register-now.jpg')] bg-cover bg-center bg-no-repeat bg-scroll md:bg-fixed"></div>
 
       {/* Light Vignette for Contrast without Hiding Artwork */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/25 to-black/55 pointer-events-none"></div>

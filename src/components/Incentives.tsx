@@ -157,12 +157,24 @@ export default function Incentives() {
           </div>
 
           {/* CENTER: Dynamic Text (One at a time) */}
-          <div className="w-full md:w-[75%] h-[400px] md:h-[500px] flex flex-col justify-center items-center z-20 relative px-4 lg:px-12 text-center md:-translate-x-10">
-            <h2 className="text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-[0.3em] absolute top-[53px] left-1/2 -translate-x-1/2 w-full text-center z-30">
-              INCENTIVES & BENEFITS
+          <div className="w-full md:w-[75%] min-h-[360px] md:h-[500px] flex flex-col justify-center items-center z-20 relative px-4 lg:px-12 text-center md:-translate-x-10">
+            <h2 className="text-xs md:text-sm font-semibold text-slate-400 uppercase tracking-[0.25em] sm:tracking-[0.3em] mb-4 md:mb-0 md:absolute md:top-[53px] md:left-1/2 md:-translate-x-1/2 w-full text-center z-30">
+              INCENTIVES &amp; BENEFITS
             </h2>
+
+            {/* Mobile Step Indicator Pills */}
+            <div className="flex md:hidden items-center justify-center gap-2 mb-6 z-30">
+              {partners.map((p, idx) => (
+                <span
+                  key={p.id}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    idx === activeIndex ? "w-6 bg-emerald-400 shadow-[0_0_10px_#10b981]" : "w-2 bg-slate-700"
+                  }`}
+                />
+              ))}
+            </div>
             
-            <div className="relative w-full h-full mt-10">
+            <div className="relative w-full h-full md:mt-10 flex items-center justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`text-${activePartner.id}`}
@@ -170,7 +182,7 @@ export default function Incentives() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.6, ease: "easeOut" }}
-                  className="absolute inset-0 flex flex-col items-center justify-start pt-20 md:pt-28 gap-4 w-full max-w-full"
+                  className="md:absolute md:inset-0 flex flex-col items-center justify-start md:pt-28 gap-4 w-full max-w-full"
                 >
                   <div className="px-4 py-1.5 border border-slate-800 rounded-full bg-slate-900/40">
                     <span className="text-[10px] md:text-xs font-medium uppercase text-emerald-500 tracking-[0.2em] truncate">
@@ -178,12 +190,12 @@ export default function Incentives() {
                     </span>
                   </div>
                   
-                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-semibold font-serif text-white tracking-wide leading-tight max-w-3xl text-center">
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold font-serif text-white tracking-wide leading-tight max-w-3xl text-center">
                     {activePartner.name}
                   </h3>
                   
-                  <div className="max-w-2xl">
-                    <p className="text-slate-300 text-base md:text-lg lg:text-xl font-light leading-relaxed text-center">
+                  <div className="max-w-2xl px-2">
+                    <p className="text-slate-300 text-sm sm:text-base md:text-lg lg:text-xl font-light leading-relaxed text-center">
                       {activePartner.desc}
                     </p>
                   </div>
