@@ -16,19 +16,13 @@ export default function Home() {
   const [isClient, setIsClient] = useState(false);
 
   // Prevent browser from restoring scroll position when navigating Back
-  // and check if the user has already passed the Intro screen in this session
+  // and check if the user has already passed the Intro screen
   useEffect(() => {
     if (typeof window !== "undefined") {
       window.history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
 
-      // On a fresh page load (or refresh), the window object is reset.
-      if (!(window as unknown as { __APP_LOADED__?: boolean }).__APP_LOADED__) {
-        sessionStorage.removeItem("hasEnteredSite");
-        (window as unknown as { __APP_LOADED__: boolean }).__APP_LOADED__ = true;
-      }
-
-      if (sessionStorage.getItem("hasEnteredSite") === "true") {
+      if (localStorage.getItem("hasEnteredSite") === "true") {
         // eslint-disable-next-line
         setHasEntered(true);
       }
@@ -39,7 +33,7 @@ export default function Home() {
   const handleEnter = () => {
     setHasEntered(true);
     if (typeof window !== "undefined") {
-      sessionStorage.setItem("hasEnteredSite", "true");
+      localStorage.setItem("hasEnteredSite", "true");
     }
   };
 
